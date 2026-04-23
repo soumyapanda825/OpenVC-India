@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FundBridge India – Find Investors</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --t50:#f0fdfa;--t100:#ccfbf1;--t200:#99f6e4;--t300:#5eead4;
+      --t400:#2dd4bf;--t500:#14b8a6;--t600:#0d9488;--t700:#0f766e;
+      --t800:#115e59;--t900:#134e4a;
+      --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;
+      --g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g700:#374151;
+      --g800:#1f2937;--g900:#111827;
+      --sw:224px;
+    }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--g50); color:var(--g800); display:flex; min-height:100vh; }
+
+    /* ─── SIDEBAR ─── */
+    aside { width:var(--sw); min-width:var(--sw); background:#fff; border-right:1px solid var(--g200); display:flex; flex-direction:column; position:fixed; top:0;left:0;bottom:0; overflow-y:auto; z-index:10; }
+    .logo { padding:18px 18px 14px; border-bottom:1px solid var(--g100); display:flex; align-items:center; gap:10px; }
+    .logo-icon { width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--t600),var(--t400));display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:800;flex-shrink:0; }
+    .logo-words { line-height:1.15; }
+    .logo-name { font-size:16px;font-weight:800;color:var(--t700);letter-spacing:-0.3px; }
+    .logo-sub  { font-size:10px;color:var(--g400);font-weight:600;letter-spacing:0.05em;text-transform:uppercase; }
+    .sb-auth { padding:14px 10px 8px; display:flex; flex-direction:column; gap:7px; }
+    .btn-su { display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border-radius:8px;background:var(--t600);color:#fff;font-size:13px;font-weight:700;cursor:pointer;border:none;width:100%;transition:background .15s; }
+    .btn-su:hover { background:var(--t700); }
+    .btn-li { display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;border-radius:8px;background:transparent;color:var(--g600);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--g200);width:100%;transition:background .15s; }
+    .btn-li:hover { background:var(--g50); }
+    .sb-sec { padding:12px 10px 4px; }
+    .sb-lbl { font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);padding:0 8px;margin-bottom:3px; }
+    .sb-a { display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--g600);cursor:pointer;text-decoration:none;transition:background .15s,color .15s;font-weight:500; }
+    .sb-a:hover { background:var(--t50);color:var(--t700); }
+    .sb-a.on { background:var(--t50);color:var(--t700);font-weight:700; }
+    .sb-ic { width:15px;text-align:center;font-size:13px;flex-shrink:0; }
+    .sb-promo { margin:10px 10px 14px;background:linear-gradient(135deg,var(--t600),var(--t800));border-radius:10px;padding:13px 12px;color:#fff;font-size:12px;line-height:1.55; }
+    .sb-promo strong { display:block;font-size:13px;margin-bottom:3px; }
+    .sb-promo-btn { margin-top:9px;display:block;width:100%;background:#fff;color:var(--t700);border:none;border-radius:6px;padding:7px 0;font-size:12px;font-weight:700;cursor:pointer;text-align:center; }
+
+    /* ─── MAIN ─── */
+    main { margin-left:var(--sw); flex:1; display:flex; flex-direction:column; }
+    .topbar { background:#fff;border-bottom:1px solid var(--g200);padding:12px 24px;position:sticky;top:0;z-index:9; }
+    .breadcrumb { font-size:11px;color:var(--g400);display:flex;align-items:center;gap:4px;margin-bottom:10px; }
+    .breadcrumb a { color:var(--t600);text-decoration:none; }
+    .tb-row { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+    .sq { display:flex;align-items:center;gap:6px;background:var(--g100);border:1px solid var(--g200);border-radius:8px;padding:7px 13px;flex:1;min-width:160px; }
+    .sq input { border:none;background:transparent;outline:none;font-size:13px;color:var(--g700);flex:1; }
+    .fp { display:flex;align-items:center;gap:5px;background:var(--g100);border:1px solid var(--g200);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--g600);cursor:pointer;white-space:nowrap;transition:border-color .15s; }
+    .fp:hover,.fp.on { border-color:var(--t400);color:var(--t700);background:var(--t50); }
+    .fp .ch { font-size:9px;color:var(--g400); }
+    .dv { width:1px;height:20px;background:var(--g200); }
+    .btn-go { padding:8px 20px;border-radius:8px;background:var(--t600);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:background .15s; }
+    .btn-go:hover { background:var(--t700); }
+    .india-tag { background:var(--t50);border:1px solid var(--t200);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--t700);display:flex;align-items:center;gap:4px; }
+
+    /* ─── CONTENT ─── */
+    .content { padding:18px 24px;flex:1; }
+    .rm { display:flex;align-items:center;gap:8px;margin-bottom:14px; }
+    .rc { font-size:14px;font-weight:800;color:var(--g900); }
+    .rl { font-size:14px;color:var(--g500); }
+    .sort-row { display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap; }
+    .sort-chip { font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--g200);color:var(--g500);cursor:pointer;background:#fff;transition:all .15s; }
+    .sort-chip.on { background:var(--t600);color:#fff;border-color:var(--t600); }
+
+    /* ─── CARD ─── */
+    .ch-row { display:grid;grid-template-columns:52px 170px 140px 150px 1fr 130px;gap:12px;padding:0 18px 8px;border-bottom:1px solid var(--g200);margin-bottom:10px; }
+    .ch-row span { font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g400); }
+    .card { background:#fff;border:1px solid var(--g200);border-radius:12px;padding:16px 18px;margin-bottom:10px;display:grid;grid-template-columns:52px 170px 140px 150px 1fr 130px;gap:12px;align-items:start;transition:box-shadow .15s,border-color .15s; }
+    .card:hover { box-shadow:0 2px 14px rgba(0,0,0,.07);border-color:var(--t200); }
+    .av { width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;overflow:hidden;flex-shrink:0; }
+    .in { font-size:13.5px;font-weight:700;color:var(--g900);margin-bottom:3px; }
+    .it { font-size:11.5px;color:var(--g500); }
+    .ig { font-size:11.5px;color:var(--g500);margin-top:4px; }
+    .cl { font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--g400);margin-bottom:3px; }
+    .cv { font-size:13px;color:var(--g700);font-weight:600; }
+    .cs { font-size:11.5px;color:var(--g400);margin-top:2px; }
+    .sb { display:inline-block;background:var(--t50);color:var(--t700);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;margin-bottom:3px;margin-right:2px; }
+    .th { font-size:12.5px;color:var(--g600);line-height:1.55; }
+    .tm { color:var(--t600);cursor:pointer;font-size:12px; }
+    .ca { display:flex;flex-direction:column;gap:5px;align-items:flex-end; }
+    .btn-sd { padding:8px 13px;border-radius:8px;background:var(--t600);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;width:100%;transition:background .15s; }
+    .btn-sd:hover { background:var(--t700); }
+    .sub-acts { display:flex;gap:7px;width:100%;justify-content:flex-end;align-items:center; }
+    .btn-crm { font-size:11px;color:var(--t600);cursor:pointer;font-weight:600;background:none;border:none;padding:0; }
+    .btn-crm:hover { text-decoration:underline; }
+    .btn-sk { font-size:11px;color:var(--g400);cursor:pointer;background:none;border:none;padding:0; }
+    .btn-sk:hover { color:var(--g600); }
+    .verified { display:inline-block;background:var(--t100);color:var(--t700);border-radius:4px;font-size:10px;font-weight:700;padding:1px 5px;margin-left:4px;vertical-align:middle; }
+
+    /* ─── MODAL OVERLAY ─── */
+    .overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:16px; }
+    .overlay.open { display:flex; }
+    .modal { background:#fff;border-radius:16px;width:100%;max-width:700px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25); }
+    .modal-hdr { padding:18px 22px 14px;border-bottom:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;flex-shrink:0; }
+    .modal-title { font-size:15px;font-weight:800;color:var(--g900); }
+    .modal-close { width:30px;height:30px;border-radius:50%;border:none;background:var(--g100);color:var(--g500);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center; }
+    .modal-close:hover { background:var(--g200); }
+    .modal-body { overflow-y:auto;flex:1; }
+    .modal-ftr { padding:14px 22px;border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:10px; }
+
+    /* step progress */
+    .steps { display:flex;align-items:center;gap:0;padding:14px 22px 0; }
+    .step { display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--g400); }
+    .step.done { color:var(--t600); }
+    .step.active { color:var(--t700); }
+    .step-dot { width:22px;height:22px;border-radius:50%;border:2px solid var(--g300);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;background:#fff; }
+    .step.done .step-dot { background:var(--t600);border-color:var(--t600);color:#fff; }
+    .step.active .step-dot { background:#fff;border-color:var(--t600);color:var(--t700); }
+    .step-line { flex:1;height:2px;background:var(--g200);margin:0 6px;min-width:18px; }
+    .step-line.done { background:var(--t500); }
+
+    /* ─── STEP 1: INTRO VIDEO ─── */
+    .s1-body { padding:18px 22px; }
+    .inv-brief { display:flex;align-items:center;gap:14px;padding:14px;background:var(--t50);border-radius:10px;margin-bottom:16px; }
+    .inv-brief .av2 { width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0; }
+    .inv-brief-info .name { font-size:15px;font-weight:800;color:var(--g900); }
+    .inv-brief-info .meta { font-size:12px;color:var(--g500);margin-top:2px; }
+    .inv-brief-info .focus { font-size:12px;color:var(--t700);font-weight:600;margin-top:4px; }
+
+    .video-shell { position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0f3460,#16213e,#0d9488);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:14px; }
+    .video-bg-text { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px; }
+    .video-bg-text .vi-name { font-size:22px;font-weight:800;color:rgba(255,255,255,.15);letter-spacing:-1px; }
+    .play-btn { width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s,background .2s;z-index:2; }
+    .video-shell:hover .play-btn { transform:scale(1.08);background:#fff; }
+    .video-overlay { display:none;position:absolute;inset:0;background:rgba(0,0,0,.4);flex-direction:column;align-items:center;justify-content:center;gap:10px; }
+    .video-overlay.playing { display:flex; }
+    .playing-label { color:#fff;font-size:13px;font-weight:600; }
+    .progress-bar-wrap { width:80%;height:4px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden; }
+    .progress-bar-fill { height:100%;background:var(--t400);border-radius:2px;width:0%;transition:width .05s linear; }
+
+    .what-we-look { margin-top:4px; }
+    .what-we-look h4 { font-size:12.5px;font-weight:700;color:var(--g700);margin-bottom:8px; }
+    .look-grid { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+    .look-item { display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:8px;background:var(--g50);border:1px solid var(--g200); }
+    .look-icon { font-size:14px;flex-shrink:0;margin-top:1px; }
+    .look-text { font-size:12px;color:var(--g600);line-height:1.45; }
+
+    /* ─── STEP 2: MOCK PITCH ─── */
+    .s2-body { padding:18px 22px; }
+    .pitch-progress { display:flex;align-items:center;gap:3px;margin-bottom:16px;flex-wrap:wrap; }
+    .pp-dot { width:28px;height:6px;border-radius:3px;background:var(--g200);cursor:pointer;transition:background .15s;flex-shrink:0; }
+    .pp-dot.done { background:var(--t500); }
+    .pp-dot.active { background:var(--t600); }
+    .pp-label { margin-left:8px;font-size:12px;color:var(--g500); }
+
+    .slide-card { border:1px solid var(--g200);border-radius:12px;overflow:hidden;margin-bottom:14px; }
+    .slide-hdr { background:linear-gradient(90deg,var(--t600),var(--t500));padding:14px 18px;display:flex;align-items:center;gap:10px; }
+    .slide-num { background:rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700; }
+    .slide-name { font-size:15px;font-weight:800;color:#fff; }
+    .slide-body { padding:16px 18px; }
+    .slide-prompt { font-size:13px;color:var(--g700);line-height:1.55;margin-bottom:12px; }
+    .slide-qs { margin-bottom:14px; }
+    .slide-qs h5 { font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t600);margin-bottom:7px; }
+    .q-item { display:flex;align-items:flex-start;gap:7px;margin-bottom:7px; }
+    .q-item .qi { color:var(--t500);font-size:12px;margin-top:1px;flex-shrink:0; }
+    .q-item span { font-size:12.5px;color:var(--g600);line-height:1.5; }
+    .notes-area { width:100%;border:1px solid var(--g200);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--g700);resize:vertical;min-height:72px;font-family:inherit;outline:none;transition:border-color .15s; }
+    .notes-area:focus { border-color:var(--t400); }
+    .notes-area::placeholder { color:var(--g400); }
+    .tip-box { background:var(--t50);border:1px solid var(--t200);border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start; }
+    .tip-box .tip-ic { font-size:14px;flex-shrink:0;margin-top:1px; }
+    .tip-box .tip-t { font-size:12px;color:var(--t700);line-height:1.5; }
+    .slide-nav { display:flex;justify-content:space-between;align-items:center;margin-top:12px; }
+    .btn-prev { padding:8px 16px;border-radius:8px;background:var(--g100);color:var(--g600);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:background .15s; }
+    .btn-prev:hover { background:var(--g200); }
+    .btn-prev:disabled { opacity:.4;cursor:default; }
+    .btn-next { padding:8px 18px;border-radius:8px;background:var(--t600);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:background .15s; }
+    .btn-next:hover { background:var(--t700); }
+    .timer-badge { background:var(--g100);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--g600);font-variant-numeric:tabular-nums; }
+
+    /* ─── STEP 3: SUBMIT ─── */
+    .s3-body { padding:18px 22px; }
+    .s3-inv-chip { display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--t50);border-radius:10px;margin-bottom:16px; }
+    .s3-inv-chip .av3 { width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0; }
+    .s3-inv-chip .s3n { font-size:14px;font-weight:700;color:var(--g900); }
+    .s3-inv-chip .s3t { font-size:12px;color:var(--g500); }
+    .form-row { margin-bottom:14px; }
+    .form-label { font-size:12px;font-weight:700;color:var(--g700);margin-bottom:5px;display:block; }
+    .form-input { width:100%;border:1px solid var(--g200);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--g700);outline:none;transition:border-color .15s;font-family:inherit; }
+    .form-input:focus { border-color:var(--t400); }
+    .form-textarea { width:100%;border:1px solid var(--g200);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--g700);outline:none;transition:border-color .15s;font-family:inherit;resize:vertical;min-height:80px; }
+    .form-textarea:focus { border-color:var(--t400); }
+    .drop-zone { border:2px dashed var(--g300);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:all .15s;background:var(--g50); }
+    .drop-zone:hover,.drop-zone.drag { border-color:var(--t400);background:var(--t50); }
+    .drop-icon { font-size:28px;margin-bottom:8px; }
+    .drop-label { font-size:13px;font-weight:600;color:var(--g600);margin-bottom:4px; }
+    .drop-sub { font-size:11.5px;color:var(--g400); }
+    .drop-browse { color:var(--t600);font-weight:700;cursor:pointer; }
+    .file-chosen { display:none;align-items:center;gap:10px;padding:10px 14px;background:var(--t50);border-radius:8px;border:1px solid var(--t200); }
+    .file-chosen.show { display:flex; }
+    .file-icon { font-size:20px; }
+    .file-name { font-size:13px;font-weight:600;color:var(--t700);flex:1; }
+    .file-remove { background:none;border:none;cursor:pointer;color:var(--g400);font-size:14px; }
+    .checklist { display:flex;flex-direction:column;gap:6px;margin-bottom:14px; }
+    .cl-item { display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--g600); }
+    .cl-item .ci { width:18px;height:18px;border-radius:50%;background:var(--t100);color:var(--t700);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0; }
+
+    /* success */
+    .success-screen { display:none;padding:36px 22px;text-align:center;flex-direction:column;align-items:center;gap:12px; }
+    .success-screen.show { display:flex; }
+    .success-icon { width:64px;height:64px;border-radius:50%;background:var(--t100);display:flex;align-items:center;justify-content:center;font-size:28px; }
+    .success-title { font-size:19px;font-weight:800;color:var(--g900); }
+    .success-sub { font-size:14px;color:var(--g500);max-width:360px;line-height:1.55; }
+    .btn-done { margin-top:8px;padding:11px 28px;border-radius:8px;background:var(--t600);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer; }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:920px){
+      .card,.ch-row{grid-template-columns:48px 1fr 1fr;} .ch-row{display:none;}
+      .card>:nth-child(4),.card>:nth-child(5){grid-column:span 2;}
+      .ca{grid-column:span 3;flex-direction:row;}
+      .look-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:640px){
+      aside{display:none;} main{margin-left:0;}
+      .card{grid-template-columns:44px 1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside>
+  <div class="logo">
+    <div class="logo-icon">FB</div>
+    <div class="logo-words">
+      <div class="logo-name">FundBridge</div>
+      <div class="logo-sub">India</div>
+    </div>
+  </div>
+
+  <div class="sb-auth">
+    <button class="btn-su">⚡ Sign up free</button>
+    <button class="btn-li">→ Log in</button>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">For Founders</div>
+    <a class="sb-a" href="#"><span class="sb-ic">📄</span>Pitch decks</a>
+    <a class="sb-a on" href="#"><span class="sb-ic">🔍</span>Search investors</a>
+    <a class="sb-a" href="#"><span class="sb-ic">🗂</span>Deal CRM</a>
+    <a class="sb-a" href="#"><span class="sb-ic">🤖</span>AI Pitch Coach</a>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">For Investors</div>
+    <a class="sb-a" href="#"><span class="sb-ic">🚀</span>Find startups</a>
+    <a class="sb-a" href="#"><span class="sb-ic">🤝</span>Syndicate deals</a>
+    <a class="sb-a" href="#"><span class="sb-ic">📅</span>Demo days</a>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">India Ecosystem</div>
+    <a class="sb-a" href="#"><span class="sb-ic">📊</span>SEBI DPIIT tracker</a>
+    <a class="sb-a" href="#"><span class="sb-ic">🏛</span>Govt schemes</a>
+    <a class="sb-a" href="#"><span class="sb-ic">📚</span>Learn to raise</a>
+    <a class="sb-a" href="#"><span class="sb-ic">🎁</span>Founder perks</a>
+    <a class="sb-a" href="#"><span class="sb-ic">💬</span>Help</a>
+  </div>
+
+  <div style="flex:1"></div>
+
+  <div class="sb-promo">
+    <strong>🇮🇳 Raise faster in India</strong>
+    Unlimited warm intros, AI-drafted pitch emails & investor analytics.
+    <button class="sb-promo-btn">Upgrade to Premium →</button>
+  </div>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main>
+  <div class="topbar">
+    <div class="breadcrumb">
+      <a href="#">FUNDRAISING</a><span>›</span><span>Search investors</span>
+    </div>
+    <div class="tb-row">
+      <div class="sq">
+        <span style="color:var(--g400);font-size:13px">🔍</span>
+        <input type="text" placeholder="fintech, SaaS, D2C, deeptech…" value="fintech, SaaS" />
+      </div>
+      <div class="dv"></div>
+      <div class="fp">State <span class="ch">▾</span></div>
+      <div class="fp">Stage <span class="ch">▾</span></div>
+      <div class="fp">Ticket size <span class="ch">▾</span></div>
+      <div class="fp">Sector <span class="ch">▾</span></div>
+      <div class="india-tag">🇮🇳 India focus</div>
+      <button class="btn-go">Search</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="rm">
+      <span class="rc">2,847</span>
+      <span class="rl">active India investors</span>
+    </div>
+    <div class="sort-row">
+      <span style="font-size:12px;color:var(--g500);margin-right:4px;">Sort:</span>
+      <span class="sort-chip on">Best match</span>
+      <span class="sort-chip">Most active</span>
+      <span class="sort-chip">Largest cheque</span>
+      <span class="sort-chip">Fastest response</span>
+    </div>
+
+    <div class="ch-row">
+      <span></span><span>Investor</span><span>Location</span><span>Cheque size</span><span>Investment thesis</span><span></span>
+    </div>
+
+    <!-- ── CARD: Peak XV ── -->
+    <div class="card">
+      <div class="av" style="background:#fef9c3;color:#92400e;font-size:11px">PXV</div>
+      <div>
+        <div class="in">Peak XV Partners <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Series A–C</div>
+        <div class="ig">🇮🇳 Bengaluru · Mumbai</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">SE Asia +3</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹5Cr – ₹250Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">3. Early Revenue</span>
+          <span class="sb">4. Scaling</span>
+          <span style="font-size:11px;color:var(--t500)">+2</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">We back India's most ambitious founders building category-defining companies. Focus on consumer internet, enterprise SaaS, fintech, healthtech, and climate tech. Strong preference for founder-market fit and first-principles thinking. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="Peak XV Partners" data-type="VC firm" data-color="fef9c3" data-tcolor="92400e" data-initials="PXV" data-focus="Consumer internet, SaaS, Fintech, Healthtech, Climate" data-cheque="₹5Cr – ₹250Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: Accel India ── -->
+    <div class="card">
+      <div class="av" style="background:#dbeafe;color:#1e40af">AC</div>
+      <div>
+        <div class="in">Accel India <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Seed–Series B</div>
+        <div class="ig">🇮🇳 Bengaluru</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">Global +2</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹50L – ₹50Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">2. Prototype</span>
+          <span class="sb">3. Early Revenue</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">Accel India invests in exceptional founders at the seed and early growth stages. We have backed 200+ Indian startups including Flipkart, Swiggy, Freshworks. We love bold contrarian bets in SaaS, fintech, D2C, and deep tech. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="Accel India" data-type="VC firm" data-color="dbeafe" data-tcolor="1e40af" data-initials="AC" data-focus="SaaS, Fintech, D2C, Deep tech" data-cheque="₹50L – ₹50Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: Blume Ventures ── -->
+    <div class="card">
+      <div class="av" style="background:var(--t100);color:var(--t800)">BLV</div>
+      <div>
+        <div class="in">Blume Ventures <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Pre-seed–Series A</div>
+        <div class="ig">🇮🇳 Mumbai · Bengaluru</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">Pan India</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹25L – ₹15Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">1. Idea / Pre-seed</span>
+          <span class="sb">2. Prototype</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">India's most active pre-seed VC. We look for outlier founders solving India-first problems with global potential. Sectors: SaaS, fintech, edtech, agritech, climate, deep tech. Proud to write the very first cheque. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="Blume Ventures" data-type="VC firm" data-color="ccfbf1" data-tcolor="115e59" data-initials="BLV" data-focus="SaaS, Fintech, Edtech, Agritech, Climate, Deep tech" data-cheque="₹25L – ₹15Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: 3one4 Capital ── -->
+    <div class="card">
+      <div class="av" style="background:#fce7f3;color:#9d174d;font-size:12px;font-weight:900">3one4</div>
+      <div>
+        <div class="in">3one4 Capital <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Seed–Series B</div>
+        <div class="ig">🇮🇳 Bengaluru</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">Pan India</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹50L – ₹20Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">2. Prototype</span>
+          <span class="sb">3. Early Revenue</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">We invest in Indian founders building with depth — deep tech, enterprise software, financial infrastructure, and digital health. We are process-driven and believe in long-term founder partnerships. SEBI-registered Cat II AIF. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="3one4 Capital" data-type="VC firm" data-color="fce7f3" data-tcolor="9d174d" data-initials="314" data-focus="Deep tech, Enterprise software, Financial infra, Digital health" data-cheque="₹50L – ₹20Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: Kalaari Capital ── -->
+    <div class="card">
+      <div class="av" style="background:#fef3c7;color:#92400e">KC</div>
+      <div>
+        <div class="in">Kalaari Capital <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Seed–Series B</div>
+        <div class="ig">🇮🇳 Bengaluru</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">SE Asia +2</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹1Cr – ₹50Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">2. Prototype</span>
+          <span class="sb">3. Early Revenue</span>
+          <span style="font-size:11px;color:var(--t500)">+1</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">Kalaari focuses on consumer internet, SaaS, fintech, healthcare, and gaming sectors. We believe in empowering audacious founders who are reimagining large markets. Portfolio includes CRED, Dream11, Myntra. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="Kalaari Capital" data-type="VC firm" data-color="fef3c7" data-tcolor="92400e" data-initials="KC" data-focus="Consumer internet, SaaS, Fintech, Healthcare, Gaming" data-cheque="₹1Cr – ₹50Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: India Quotient ── -->
+    <div class="card">
+      <div class="av" style="background:#ede9fe;color:#5b21b6;font-size:11px">IQ</div>
+      <div>
+        <div class="in">India Quotient <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Pre-seed–Seed</div>
+        <div class="ig">🇮🇳 Mumbai</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">Bharat-first</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹25L – ₹5Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">1. Idea / Pre-seed</span>
+          <span class="sb">2. Prototype</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">We back founders building for Bharat — the next 500 million internet users. Strong focus on vernacular content, rural fintech, agritech, and social commerce. We often invest before anyone else does. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="India Quotient" data-type="VC firm" data-color="ede9fe" data-tcolor="5b21b6" data-initials="IQ" data-focus="Bharat-first, Vernacular content, Rural fintech, Agritech, Social commerce" data-cheque="₹25L – ₹5Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: Lightspeed India ── -->
+    <div class="card">
+      <div class="av" style="background:#fff7ed;color:#c2410c;font-size:11px">LSP</div>
+      <div>
+        <div class="in">Lightspeed India <span class="verified">✓ verified</span></div>
+        <div class="it">VC firm · Seed–Series C</div>
+        <div class="ig">🇮🇳 Delhi · Bengaluru</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">Global LP base</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹1Cr – ₹100Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">3. Early Revenue</span>
+          <span class="sb">4. Scaling</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">Lightspeed India backs transformative tech-led companies. Portfolio includes OYO, ShareChat, Udaan. We invest across enterprise, consumer, and deep tech. We value speed, conviction, and founder-led growth above all. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="Lightspeed India" data-type="VC firm" data-color="fff7ed" data-tcolor="c2410c" data-initials="LSP" data-focus="Enterprise, Consumer tech, Deep tech" data-cheque="₹1Cr – ₹100Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD: SIDBI Venture Capital ── -->
+    <div class="card">
+      <div class="av" style="background:var(--g100);color:var(--t700);font-size:11px">SIDBI</div>
+      <div>
+        <div class="in">SIDBI Venture Capital</div>
+        <div class="it">Govt-backed fund · SEBI Cat I</div>
+        <div class="ig">🇮🇳 Pan India</div>
+      </div>
+      <div>
+        <div class="cl">Location</div>
+        <div class="cv">🇮🇳 India</div>
+        <div class="cs">All states</div>
+      </div>
+      <div>
+        <div class="cl">Cheque</div>
+        <div class="cv">₹25L – ₹10Cr</div>
+        <div style="margin-top:6px">
+          <span class="sb">1. Idea / Pre-seed</span>
+          <span class="sb">2. Prototype</span>
+          <span style="font-size:11px;color:var(--t500)">+1</span>
+        </div>
+      </div>
+      <div>
+        <div class="th">Government-backed venture fund under DPIIT's Startup India initiative. We support DPIIT-recognised startups in manufacturing, clean energy, agritech, and SME tech. Prefer Tier-2 & Tier-3 India founders. <span class="tm">more</span></div>
+      </div>
+      <div class="ca">
+        <button class="btn-sd" data-inv="SIDBI Venture Capital" data-type="Govt-backed fund" data-color="f3f4f6" data-tcolor="0f766e" data-initials="SVC" data-focus="Manufacturing, Clean energy, Agritech, SME tech, Tier-2/3 India" data-cheque="₹25L – ₹10Cr">+ Submit deck</button>
+        <div class="sub-acts">
+          <button class="btn-crm">+ Add to CRM</button>
+          <span style="color:var(--g300)">|</span>
+          <button class="btn-sk">Skip</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ═══════════════════ MODAL ═══════════════════ -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-title">Submit deck</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+
+    <!-- Step indicators -->
+    <div class="steps" id="steps-bar">
+      <div class="step" id="s-1"><div class="step-dot">1</div><span>Intro</span></div>
+      <div class="step-line" id="sl-1"></div>
+      <div class="step" id="s-2"><div class="step-dot">2</div><span>Practice pitch</span></div>
+      <div class="step-line" id="sl-2"></div>
+      <div class="step" id="s-3"><div class="step-dot">3</div><span>Submit</span></div>
+    </div>
+
+    <!-- ─── STEP 1 BODY ─── -->
+    <div class="modal-body" id="step1">
+      <div class="s1-body">
+
+        <div class="inv-brief" id="inv-brief">
+          <div class="av2" id="s1-av" style="background:#fef9c3;color:#92400e">PXV</div>
+          <div class="inv-brief-info">
+            <div class="name" id="s1-name">Peak XV Partners</div>
+            <div class="meta" id="s1-meta">VC firm · ₹5Cr – ₹250Cr</div>
+            <div class="focus" id="s1-focus">🎯 Consumer internet, SaaS, Fintech, Healthtech</div>
+          </div>
+        </div>
+
+        <!-- mock video player -->
+        <div class="video-shell" id="video-shell">
+          <div class="video-bg-text">
+            <div class="vi-name" id="vi-bg-name">PEAK XV</div>
+            <div style="color:rgba(255,255,255,.5);font-size:12px;margin-top:-2px">Investor Introduction Video</div>
+          </div>
+          <div class="play-btn" id="play-btn">▶</div>
+          <div class="video-overlay" id="video-overlay">
+            <div style="font-size:20px">📽</div>
+            <div class="playing-label" id="playing-label">Playing intro…</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="pb-fill"></div>
+            </div>
+            <div style="color:rgba(255,255,255,.6);font-size:11px" id="vid-timer">0:00 / 2:30</div>
+          </div>
+        </div>
+
+        <div class="what-we-look">
+          <h4>What this investor looks for</h4>
+          <div class="look-grid" id="look-grid">
+            <div class="look-item"><div class="look-icon">📈</div><div class="look-text"><strong>Traction over idea</strong> — Show us early signals. MoM growth, pilot customers, letters of intent.</div></div>
+            <div class="look-item"><div class="look-icon">🧠</div><div class="look-text"><strong>Founder-market fit</strong> — Why are you the right team for this problem? Lived experience matters.</div></div>
+            <div class="look-item"><div class="look-icon">🇮🇳</div><div class="look-text"><strong>India-first insight</strong> — What's unique to India that makes your approach defensible globally?</div></div>
+            <div class="look-item"><div class="look-icon">🔒</div><div class="look-text"><strong>Moat clarity</strong> — Network effects, proprietary data, switching costs, or regulatory advantage.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─── STEP 2 BODY ─── -->
+    <div class="modal-body" id="step2" style="display:none">
+      <div class="s2-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:700;color:var(--g700)">Practice your 10-slide pitch</div>
+          <div class="timer-badge" id="timer-badge">⏱ 00:00</div>
+        </div>
+        <div class="pitch-progress" id="pitch-progress">
+          <!-- dots injected by JS -->
+        </div>
+
+        <div class="slide-card" id="slide-card">
+          <div class="slide-hdr">
+            <div class="slide-num" id="sl-num">Slide 1</div>
+            <div class="slide-name" id="sl-name">Cover / Title</div>
+          </div>
+          <div class="slide-body">
+            <div class="slide-prompt" id="sl-prompt">This is your first impression. Make it memorable.</div>
+            <div class="slide-qs">
+              <h5>Investor will ask you</h5>
+              <div id="sl-qs"></div>
+            </div>
+            <textarea class="notes-area" id="sl-notes" placeholder="Type your answer or key points here…"></textarea>
+            <div class="tip-box" style="margin-top:10px">
+              <div class="tip-ic">💡</div>
+              <div class="tip-t" id="sl-tip">Keep the cover clean: company name, one-line tagline, your name, and contact.</div>
+            </div>
+            <div class="slide-nav">
+              <button class="btn-prev" id="btn-prev" disabled>← Previous</button>
+              <button class="btn-next" id="btn-next">Next slide →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── STEP 3 BODY ─── -->
+    <div class="modal-body" id="step3" style="display:none">
+      <div class="s3-body">
+
+        <!-- success screen (hidden until submit) -->
+        <div class="success-screen" id="success-screen">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">Deck submitted!</div>
+          <div class="success-sub" id="success-msg">Your pitch deck has been sent to <strong>Peak XV Partners</strong>. You'll typically hear back within 5–10 business days. Check your Deal CRM for status updates.</div>
+          <button class="btn-done" id="btn-done">Back to investors</button>
+        </div>
+
+        <div id="submit-form">
+          <div class="s3-inv-chip">
+            <div class="av3" id="s3-av" style="background:#fef9c3;color:#92400e">PXV</div>
+            <div>
+              <div class="s3n" id="s3-name">Peak XV Partners</div>
+              <div class="s3t" id="s3-type">VC firm</div>
+            </div>
+            <div style="margin-left:auto;background:var(--t50);border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--t700)">✓ Pitch practiced</div>
+          </div>
+
+          <div class="checklist">
+            <div style="font-size:12px;font-weight:700;color:var(--g700);margin-bottom:4px">Submission checklist</div>
+            <div class="cl-item"><div class="ci">✓</div>Deck is 10–15 slides max</div>
+            <div class="cl-item"><div class="ci">✓</div>Financials updated to last quarter</div>
+            <div class="cl-item"><div class="ci">✓</div>Traction data is current</div>
+            <div class="cl-item"><div class="ci">✓</div>Team slide includes LinkedIn links</div>
+            <div class="cl-item"><div class="ci">✓</div>Ask slide has clear use-of-funds breakdown</div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">Startup name *</label>
+            <input class="form-input" type="text" placeholder="e.g. FinFlow Technologies Pvt. Ltd." />
+          </div>
+          <div class="form-row">
+            <label class="form-label">One-line pitch *</label>
+            <input class="form-input" type="text" placeholder="e.g. GST compliance automation for 10M Indian SMEs" />
+          </div>
+          <div class="form-row">
+            <label class="form-label">Upload pitch deck (PDF) *</label>
+            <div class="drop-zone" id="drop-zone">
+              <div class="drop-icon">📎</div>
+              <div class="drop-label">Drag & drop your PDF here</div>
+              <div class="drop-sub">or <span class="drop-browse" id="drop-browse">browse files</span> · Max 20 MB</div>
+              <input type="file" id="file-input" accept=".pdf,.pptx,.ppt" style="display:none">
+            </div>
+            <div class="file-chosen" id="file-chosen">
+              <div class="file-icon">📄</div>
+              <div class="file-name" id="file-name">deck.pdf</div>
+              <button class="file-remove" id="file-remove">✕</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Note to investor <span style="color:var(--g400);font-weight:400">(optional)</span></label>
+            <textarea class="form-textarea" placeholder="Hi, I'm reaching out because your thesis around fintech infrastructure aligns perfectly with what we're building…"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-ftr" id="modal-ftr">
+      <div style="font-size:12px;color:var(--g400)" id="ftr-hint">Watch the investor intro to continue</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-prev" id="ftr-back" style="display:none">← Back</button>
+        <button class="btn-next" id="ftr-next" style="opacity:.5;cursor:default" disabled>Continue →</button>
+      </div>
+    </div>
+
+  </div><!-- /modal -->
+</div><!-- /overlay -->
+
+<script>
+/* ─── DATA ─── */
+const slides = [
+  { name:"Cover / Title", prompt:"Your first impression. Make it unforgettable in under 5 seconds.",
+    qs:["What is your company name and one-line description?","What sector and geography are you in?","Who is the founding team?"],
+    tip:"Keep it clean: logo, tagline (what you do + for whom), founder names. No cluttered text." },
+  { name:"Problem Statement", prompt:"Define the pain clearly. Investors back solutions to real, painful, and large problems.",
+    qs:["How big and how painful is this problem?","Who suffers from it today and how are they coping?","What's wrong with existing solutions?"],
+    tip:"Quantify the pain. 'Every year Indian SMEs lose ₹2.4L Cr in compliance penalties' is better than 'compliance is hard'." },
+  { name:"Solution", prompt:"Show your answer to the problem. Keep it crisp — one paragraph, one visual.",
+    qs:["What exactly does your product do?","How is your approach different from the status quo?","Can you demo or show a screenshot?"],
+    tip:"Avoid tech jargon. Explain it as if you're pitching to your aunt. If it's complex, use a before/after comparison." },
+  { name:"Market Size (TAM/SAM/SOM)", prompt:"Show you're going after a large, growing market — and that you understand your realistic slice.",
+    qs:["What is the total addressable market (TAM)?","What is your serviceable addressable market (SAM)?","What's your realistic Year 3 market capture (SOM)?"],
+    tip:"Use bottom-up estimates for India. '10M SMEs × ₹12,000 ARPU = ₹1,200Cr SAM' is credible. Top-down global stats feel lazy." },
+  { name:"Business Model", prompt:"How do you make money? When and how much per customer?",
+    qs:["What do you charge, and who pays?","What are your unit economics (CAC, LTV, payback period)?","Is it recurring or transactional?"],
+    tip:"Indian investors love SaaS + usage-based hybrid models. Show gross margins. If pre-revenue, show pilot pricing discussions." },
+  { name:"Traction & Metrics", prompt:"This is the most-read slide. Show momentum — numbers investors can anchor to.",
+    qs:["What are your key metrics (GMV, ARR, DAU, retention)?","What's your MoM or QoQ growth rate?","Any notable design partners, pilots, or LOIs?"],
+    tip:"Even 10 paying customers tells a story. Use a growth chart. Highlight the inflection point — what changed and when." },
+  { name:"Competitive Landscape", prompt:"Show you understand the competition — and have a defensible wedge.",
+    qs:["Who are your direct and indirect competitors?","What's your sustainable competitive advantage?","Have you mapped a 2×2 or feature comparison?"],
+    tip:"Don't say 'we have no competition'. Position honestly: 'We're the only India-native, vernacular-first solution in this category'." },
+  { name:"Go-to-Market Strategy", prompt:"How will you acquire your first 100 customers — and then 10,000?",
+    qs:["What's your primary customer acquisition channel?","What's your CAC and how will it improve with scale?","Any distribution partnerships lined up?"],
+    tip:"Show a specific playbook, not 'word of mouth and social media'. Channel math impresses: '₹500 CAC via WhatsApp outreach to 5L CA firms'." },
+  { name:"Team", prompt:"Investors bet on people first. Show why you are the right team for this problem.",
+    qs:["What's each co-founder's relevant experience?","Do you have the technical and domain depth required?","Any advisors, ex-operators, or anchor angels on board?"],
+    tip:"Highlight unfair advantages: IIT/IIM pedigree, prior startup exits, domain expertise (ex-RBI, ex-Flipkart, ex-hospital CMO)." },
+  { name:"Financials & The Ask", prompt:"Close strong. Show what you need, why, and where it goes.",
+    qs:["How much are you raising and at what valuation?","What's your 18-24 month runway plan?","What are the key milestones this capital unlocks?"],
+    tip:"Use-of-funds breakdown: '40% engineering, 30% GTM, 20% ops, 10% team expansion'. Show the Series A trigger: 'We hit ₹5Cr ARR with this round'." },
+];
+
+let currentSlide = 0;
+let timerSec = 0, timerInterval = null;
+let currentInv = {};
+let step = 1;
+let videoPlaying = false, videoPct = 0, videoInterval = null;
+
+/* ─── OPEN MODAL ─── */
+document.querySelectorAll('.btn-sd').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentInv = {
+      name: btn.dataset.inv, type: btn.dataset.type,
+      color: btn.dataset.color, tcolor: btn.dataset.tcolor,
+      initials: btn.dataset.initials, focus: btn.dataset.focus,
+      cheque: btn.dataset.cheque
+    };
+    openModal();
+  });
+});
+
+function openModal() {
+  step = 1; currentSlide = 0;
+  videoPct = 0; videoPlaying = false;
+  clearInterval(videoInterval); clearInterval(timerInterval);
+  timerSec = 0;
+
+  // populate step 1
+  document.getElementById('s1-av').textContent = currentInv.initials;
+  document.getElementById('s1-av').style.background = '#' + currentInv.color;
+  document.getElementById('s1-av').style.color = '#' + currentInv.tcolor;
+  document.getElementById('s1-name').textContent = currentInv.name;
+  document.getElementById('s1-meta').textContent = currentInv.type + ' · ' + currentInv.cheque;
+  document.getElementById('s1-focus').textContent = '🎯 ' + currentInv.focus;
+  document.getElementById('vi-bg-name').textContent = currentInv.name.toUpperCase();
+  document.getElementById('pb-fill').style.width = '0%';
+  document.getElementById('play-btn').style.display = 'flex';
+  document.getElementById('video-overlay').classList.remove('playing');
+
+  // step 3 avatar
+  document.getElementById('s3-av').textContent = currentInv.initials;
+  document.getElementById('s3-av').style.background = '#' + currentInv.color;
+  document.getElementById('s3-av').style.color = '#' + currentInv.tcolor;
+  document.getElementById('s3-name').textContent = currentInv.name;
+  document.getElementById('s3-type').textContent = currentInv.type;
+
+  showStep(1);
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  clearInterval(videoInterval);
+  clearInterval(timerInterval);
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('overlay').addEventListener('click', e => { if(e.target===document.getElementById('overlay')) closeModal(); });
+document.getElementById('btn-done').addEventListener('click', closeModal);
+
+/* ─── STEP NAVIGATION ─── */
+function showStep(n) {
+  step = n;
+  document.getElementById('step1').style.display = n===1 ? 'block' : 'none';
+  document.getElementById('step2').style.display = n===2 ? 'block' : 'none';
+  document.getElementById('step3').style.display = n===3 ? 'block' : 'none';
+
+  // step indicators
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('s-'+i);
+    el.classList.remove('active','done');
+    if(i < n) el.classList.add('done');
+    if(i === n) el.classList.add('active');
+    if(i < 3) {
+      const line = document.getElementById('sl-'+i);
+      line.classList.toggle('done', i < n);
+    }
+  });
+
+  const nextBtn = document.getElementById('ftr-next');
+  const backBtn = document.getElementById('ftr-back');
+  const hint = document.getElementById('ftr-hint');
+  backBtn.style.display = n > 1 ? 'block' : 'none';
+
+  if(n===1) {
+    nextBtn.textContent = 'Continue to pitch practice →';
+    nextBtn.disabled = true; nextBtn.style.opacity = '.5'; nextBtn.style.cursor = 'default';
+    hint.textContent = 'Watch the investor intro to continue';
+  } else if(n===2) {
+    nextBtn.textContent = 'Continue to submit →';
+    nextBtn.disabled = false; nextBtn.style.opacity = '1'; nextBtn.style.cursor = 'pointer';
+    hint.textContent = 'Practice all 10 slides or skip ahead';
+    buildPitchDots();
+    renderSlide(currentSlide);
+    startTimer();
+  } else {
+    nextBtn.textContent = 'Submit deck →';
+    nextBtn.disabled = false; nextBtn.style.opacity = '1'; nextBtn.style.cursor = 'pointer';
+    hint.textContent = 'Fill in the details and submit';
+    clearInterval(timerInterval);
+  }
+}
+
+document.getElementById('ftr-next').addEventListener('click', () => {
+  if(step===1 && document.getElementById('ftr-next').disabled) return;
+  if(step < 3) showStep(step+1);
+  else submitDeck();
+});
+
+document.getElementById('ftr-back').addEventListener('click', () => {
+  if(step > 1) showStep(step-1);
+});
+
+/* ─── VIDEO PLAY ─── */
+document.getElementById('video-shell').addEventListener('click', () => {
+  if(videoPlaying) return;
+  videoPlaying = true;
+  document.getElementById('play-btn').style.display = 'none';
+  document.getElementById('video-overlay').classList.add('playing');
+  const totalSec = 150; // 2:30
+  const fill = document.getElementById('pb-fill');
+  const timer = document.getElementById('vid-timer');
+  let elapsed = 0;
+  videoInterval = setInterval(() => {
+    elapsed++;
+    videoPct = (elapsed / totalSec) * 100;
+    fill.style.width = videoPct + '%';
+    const m = Math.floor(elapsed/60), s = elapsed%60;
+    timer.textContent = m+':'+(s<10?'0':'')+s+' / 2:30';
+    if(elapsed >= totalSec) {
+      clearInterval(videoInterval);
+      document.getElementById('ftr-next').disabled = false;
+      document.getElementById('ftr-next').style.opacity = '1';
+      document.getElementById('ftr-next').style.cursor = 'pointer';
+      document.getElementById('ftr-hint').textContent = '✓ Intro watched — continue to practice your pitch';
+      document.getElementById('playing-label').textContent = '✓ Intro complete!';
+    }
+  }, 50); // speed it up (50ms = ~7.5s total for demo)
+
+  // unlock continue after 3 seconds (demo UX)
+  setTimeout(() => {
+    document.getElementById('ftr-next').disabled = false;
+    document.getElementById('ftr-next').style.opacity = '1';
+    document.getElementById('ftr-next').style.cursor = 'pointer';
+    document.getElementById('ftr-hint').textContent = '✓ You can continue now';
+  }, 3000);
+});
+
+/* ─── PITCH SLIDES ─── */
+function buildPitchDots() {
+  const el = document.getElementById('pitch-progress');
+  el.innerHTML = '';
+  slides.forEach((s,i) => {
+    const d = document.createElement('div');
+    d.className = 'pp-dot' + (i<currentSlide?' done':i===currentSlide?' active':'');
+    d.title = s.name;
+    d.addEventListener('click', () => renderSlide(i));
+    el.appendChild(d);
+  });
+  const lbl = document.createElement('div');
+  lbl.className = 'pp-label';
+  lbl.textContent = (currentSlide+1) + ' of ' + slides.length;
+  el.appendChild(lbl);
+}
+
+function renderSlide(idx) {
+  const s = slides[idx];
+  currentSlide = idx;
+  document.getElementById('sl-num').textContent = 'Slide ' + (idx+1);
+  document.getElementById('sl-name').textContent = s.name;
+  document.getElementById('sl-prompt').textContent = s.prompt;
+  document.getElementById('sl-tip').textContent = s.tip;
+  const qEl = document.getElementById('sl-qs');
+  qEl.innerHTML = s.qs.map(q => `<div class="q-item"><div class="qi">▸</div><span>${q}</span></div>`).join('');
+  document.getElementById('sl-notes').value = '';
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').textContent = idx === slides.length-1 ? '✓ Done practicing' : 'Next slide →';
+  buildPitchDots();
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if(currentSlide < slides.length-1) renderSlide(currentSlide+1);
+  else {
+    document.getElementById('ftr-hint').textContent = '✓ All 10 slides practiced — ready to submit!';
+  }
+});
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if(currentSlide > 0) renderSlide(currentSlide-1);
+});
+
+/* ─── TIMER ─── */
+function startTimer() {
+  timerSec = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = Math.floor(timerSec/60), s = timerSec%60;
+    document.getElementById('timer-badge').textContent = '⏱ ' + (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }, 1000);
+}
+
+/* ─── FILE UPLOAD ─── */
+document.getElementById('drop-browse').addEventListener('click', () => document.getElementById('file-input').click());
+document.getElementById('drop-zone').addEventListener('click', e => {
+  if(e.target.id !== 'drop-browse') document.getElementById('file-input').click();
+});
+document.getElementById('file-input').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if(f) showFile(f.name);
+});
+document.getElementById('drop-zone').addEventListener('dragover', e => { e.preventDefault(); document.getElementById('drop-zone').classList.add('drag'); });
+document.getElementById('drop-zone').addEventListener('dragleave', () => document.getElementById('drop-zone').classList.remove('drag'));
+document.getElementById('drop-zone').addEventListener('drop', e => {
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if(f) showFile(f.name);
+});
+document.getElementById('file-remove').addEventListener('click', () => {
+  document.getElementById('file-chosen').classList.remove('show');
+  document.getElementById('drop-zone').style.display = 'block';
+  document.getElementById('file-input').value = '';
+});
+function showFile(name) {
+  document.getElementById('file-name').textContent = name;
+  document.getElementById('file-chosen').classList.add('show');
+  document.getElementById('drop-zone').style.display = 'none';
+}
+
+/* ─── SUBMIT ─── */
+function submitDeck() {
+  document.getElementById('submit-form').style.display = 'none';
+  document.getElementById('success-msg').innerHTML = `Your pitch deck has been sent to <strong>${currentInv.name}</strong>. You'll typically hear back within 5–10 business days. Track the status in your Deal CRM.`;
+  document.getElementById('success-screen').classList.add('show');
+  document.getElementById('ftr-next').style.display = 'none';
+  document.getElementById('ftr-back').style.display = 'none';
+  document.getElementById('ftr-hint').textContent = '🎉 Application submitted successfully';
+}
+
+/* ─── MISC UI ─── */
+document.querySelectorAll('.tm').forEach(el => {
+  el.addEventListener('click', () => {
+    const p = el.parentElement;
+    if(el.textContent==='more'){el.textContent='less';p.style.webkitLineClamp='unset';}
+    else{el.textContent='more';p.style.webkitLineClamp='3';}
+  });
+});
+document.querySelectorAll('.btn-sk').forEach(b => {
+  b.addEventListener('click', () => { b.closest('.card').style.opacity='.35'; b.closest('.card').style.pointerEvents='none'; });
+});
+document.querySelectorAll('.btn-crm').forEach(b => {
+  b.addEventListener('click', () => { b.textContent='✓ In CRM'; b.style.color='var(--t700)'; });
+});
+document.querySelectorAll('.fp').forEach(p => p.addEventListener('click', () => p.classList.toggle('on')));
+document.querySelectorAll('.sort-chip').forEach(c => {
+  c.addEventListener('click', () => { document.querySelectorAll('.sort-chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); });
+});
+</script>
+</body>
+</html>
